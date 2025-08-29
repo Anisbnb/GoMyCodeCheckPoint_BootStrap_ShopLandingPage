@@ -1,0 +1,126 @@
+:root{
+      /* Brand palette */
+      --brand:#2563eb;         /* primary (indigo/blue) */
+      --brand-600:#1d4ed8;
+      --accent:#22c55e;        /* accent (green) */
+      --ink:#0f172a;           /* heading color (slate-900) */
+      --muted:#64748b;         /* body text (slate-500/600) */
+      --surface:#ffffff;       /* cards / panels */
+      --bg:#f8fafc;            /* page background */
+      --radius:18px;           /* rounded feel */
+      --shadow:0 10px 30px rgba(2, 6, 23, .08);
+      --shadow-lg:0 18px 50px rgba(2, 6, 23, .12);
+    }
+
+    /* Base reset-ish */
+    html,body{height:100%}
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--ink);
+      background:var(--bg);
+      line-height:1.6;
+    }
+
+    /* Navbar: glassy on top of hero */
+    .navbar{
+      backdrop-filter:saturate(150%) blur(10px);
+      background-color:rgba(255,255,255,.7);
+      box-shadow:var(--shadow);
+    }
+    .navbar .nav-link{color:var(--ink)}
+    .navbar .nav-link.active,
+    .navbar .nav-link:hover{color:var(--brand)}
+
+    /* HERO */
+    .hero{
+      position:relative;
+      min-height: 92vh; /* tall & airy */
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      border-bottom-left-radius: var(--radius);
+      border-bottom-right-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem;
+    }
+    .hero::before{
+      /* Stable hero image (Pexels: boutique / store) */
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(37,99,235,.35), transparent 50%),
+        linear-gradient(to bottom, rgba(15,23,42,.55), rgba(15,23,42,.4)),
+        url('https://images.pexels.com/photos/731217/pexels-photo-731217.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop')
+        center/cover no-repeat;
+      z-index:0;
+    }
+    .hero .content{
+      position:relative; z-index:1;
+      text-align:center;
+      color:#fff;
+      padding: 0 1rem;
+    }
+    .hero h1{
+      font-weight:800;
+      letter-spacing:-.02em;
+      line-height:1.1;
+    }
+    .hero .lead{
+      color:#e5edff;
+      max-width: 720px;
+      margin: 1rem auto 0;
+    }
+    .btn-brand{
+      background:var(--brand);
+      border:none;
+      box-shadow: var(--shadow);
+    }
+    .btn-brand:hover{ background:var(--brand-600); }
+
+    /* Section titles */
+    .section-title{
+      font-weight:800; letter-spacing:-.02em;
+    }
+    .section-subtitle{
+      color:var(--muted); max-width:720px; margin-inline:auto;
+    }
+
+    /* Product Card */
+    .product-card{
+      background:var(--surface);
+      border:0;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .product-card:hover{
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .product-img{
+      aspect-ratio: 4 / 3;    /* keeps images consistent */
+      object-fit: cover;
+      width:100%;
+    }
+    .price{ font-weight:700 }
+    .badge-top{
+      position:absolute; top:12px; left:12px;
+      border-radius: 999px;
+      padding:.45rem .7rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* Footer */
+    footer{
+      border-top:1px solid rgba(2,6,23,.06);
+      background:#fff;
+    }
+
+    /* Utilities */
+    .rounded-3xl{ border-radius: var(--radius) !important; }
+
+    /* Small adjustments for extra air on large screens */
+    @media (min-width: 1200px){
+      .hero h1{ font-size: clamp(2.5rem, 4vw, 4rem); }
+    }
